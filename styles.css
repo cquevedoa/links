@@ -4,8 +4,8 @@
   --surface: #ffffff;
   --surface-subtle: #f4f4f5;
   --text: #111111;
-  --text-secondary: #565656;
-  --text-muted: #767676;
+  --text-secondary: #525257;
+  --text-muted: #5e5e64;
   --border: rgba(0, 0, 0, 0.08);
   --border-hover: rgba(0, 0, 0, 0.14);
   --hairline: rgba(0, 0, 0, 0.06);
@@ -22,9 +22,11 @@
   --tint-quote: #fcfaf5;
   --tint-quote-border: rgba(154, 123, 79, 0.18);
 
-  /* Glass pill on photos & map */
-  --glass-bg: rgba(255, 255, 255, 0.86);
+  /* Glass pill on photos & featured cards */
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
   --glass-text: #111111;
+  --glass-text-secondary: #4a4a50;
   --glass-border: rgba(0, 0, 0, 0.08);
 
   /* Map colors */
@@ -49,8 +51,8 @@
   --surface: #15171b;
   --surface-subtle: #1e2127;
   --text: #f5f5f7;
-  --text-secondary: #a1a4ad;
-  --text-muted: #7c808b;
+  --text-secondary: #b0b4be;
+  --text-muted: #9a9fa9;
   --border: rgba(255, 255, 255, 0.085);
   --border-hover: rgba(255, 255, 255, 0.18);
   --hairline: rgba(255, 255, 255, 0.08);
@@ -66,9 +68,11 @@
   --tint-quote: #1a1815;
   --tint-quote-border: rgba(212, 180, 131, 0.22);
 
-  --glass-bg: rgba(18, 20, 24, 0.82);
+  --glass-bg: rgba(18, 20, 24, 0.86);
+  --glass-bg-strong: rgba(18, 20, 24, 0.9);
   --glass-text: #f5f5f7;
-  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-text-secondary: #b8bcc7;
+  --glass-border: rgba(255, 255, 255, 0.14);
 
   --map-water: #142233;
   --map-land: #1a1d22;
@@ -660,46 +664,115 @@ button {
 }
 
 /* ==========================================================================
-   Variant: Featured 2x2 (Lejos @ Impulso del Nervioso)
+   Variant: Featured 2x2 (Lejos @ Impulso del Nervioso — full-bleed preview)
    ========================================================================== */
 
 .card-featured {
-  padding: 22px;
+  padding: 18px;
   justify-content: space-between;
   gap: 16px;
-}
-
-.card-featured .card-head {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.card-featured .card-title {
-  font-size: 1.2rem;
-  font-weight: 750;
-  letter-spacing: -0.03em;
-}
-
-.card-featured .card-subtitle {
-  font-size: 0.85rem;
-}
-
-.card-featured .card-media {
-  width: 100%;
-  aspect-ratio: 920 / 480;
-  margin-top: auto;
-  border-radius: var(--radius-media);
-  overflow: hidden;
-  border: 1px solid var(--hairline);
   background: #16181c;
 }
 
-.card-featured .card-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 360ms var(--ease-out);
+.card-featured .card-bg-img {
+  object-position: center 45%;
+}
+
+.card-featured::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.24) 0%,
+    rgba(0, 0, 0, 0.04) 36%,
+    rgba(0, 0, 0, 0.16) 64%,
+    rgba(0, 0, 0, 0.56) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.featured-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+}
+
+.featured-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 13px;
+  background: var(--glass-bg-strong);
+  color: var(--glass-text);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.featured-brand-pill .brand-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.featured-brand-pill .brand-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.featured-brand-label {
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.featured-panel {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: var(--glass-bg-strong);
+  color: var(--glass-text);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.34);
+}
+
+.featured-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.featured-panel .card-title {
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: var(--glass-text);
+}
+
+.featured-panel .card-subtitle {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--glass-text-secondary);
+  margin-top: 2px;
+}
+
+.featured-panel .card-cta {
+  margin-top: 0;
+  align-self: center;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -733,11 +806,25 @@ button {
 }
 
 .card-letterboxd .card-subtitle {
-  color: #9ab;
+  color: #b0beca;
 }
 
 .card-letterboxd .card-arrow {
-  color: #9ab;
+  color: #b0beca;
+}
+
+.card-letterboxd.span-1x1 {
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0;
+}
+
+.card-letterboxd.span-1x1 .card-body {
+  height: 100%;
+}
+
+.card-letterboxd.span-1x1 .card-title {
+  font-size: 0.9375rem;
 }
 
 .letterboxd-art {
@@ -920,12 +1007,12 @@ button {
   gap: 2px;
   padding: 10px 14px;
   border-radius: 14px;
-  background: var(--glass-bg);
+  background: var(--glass-bg-strong);
   color: var(--glass-text);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
   max-width: 100%;
 }
 
@@ -935,9 +1022,20 @@ button {
 }
 
 .photo-pill .card-subtitle {
-  color: var(--text-muted);
-  font-size: 0.75rem;
+  color: var(--glass-text-secondary);
+  font-size: 0.76rem;
+  font-weight: 500;
   margin-top: 1px;
+}
+
+.card-photo.is-compact-overlay::after {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.16) 44%,
+    rgba(0, 0, 0, 0.66) 72%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
 }
 
 .card-photo.is-compact-overlay .photo-caption {
@@ -948,12 +1046,13 @@ button {
   color: #ffffff;
   font-size: clamp(0.76rem, 2.3vw, 0.85rem);
   letter-spacing: -0.025em;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
 }
 
 .card-photo.is-compact-overlay .card-subtitle {
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.73rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
 /* ==========================================================================
@@ -971,9 +1070,11 @@ button {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.08) 0%,
-    rgba(0, 0, 0, 0) 40%,
-    rgba(0, 0, 0, 0.74) 100%
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.04) 46%,
+    rgba(0, 0, 0, 0.56) 70%,
+    rgba(0, 0, 0, 0.82) 86%,
+    rgba(0, 0, 0, 0.92) 100%
   );
   pointer-events: none;
   z-index: 1;
@@ -989,7 +1090,7 @@ button {
   font-size: 0.7rem;
   font-weight: 650;
   letter-spacing: 0.01em;
-  background: var(--glass-bg);
+  background: var(--glass-bg-strong);
   color: var(--glass-text);
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(10px);
@@ -1007,11 +1108,13 @@ button {
   color: #ffffff;
   font-size: 0.9375rem;
   line-height: 1.22;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
 }
 
 .cover-caption .card-subtitle {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.76rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
 /* ==========================================================================
@@ -1277,7 +1380,11 @@ button {
   }
 
   .card-featured {
-    padding: 18px;
+    padding: 14px;
+  }
+
+  .featured-panel {
+    padding: 11px 13px;
   }
 
   .card-spotify .card-media,

@@ -125,16 +125,20 @@ function renderCardContent(card) {
   switch (card.variant) {
     case 'featured':
       return `
-        <span class="card-arrow" aria-hidden="true">${ICONS.arrow}</span>
-        <div class="card-head">
-          ${renderBadge(card.brand)}
-          <div>
+        <img class="card-bg-img" src="${escapeHtml(card.image)}" alt="${escapeHtml(card.imageAlt || card.title)}" loading="eager">
+        <span class="card-arrow card-arrow-glass" aria-hidden="true">${ICONS.arrow}</span>
+        <div class="featured-top">
+          <span class="featured-brand-pill">
+            ${renderBadge(card.brand)}
+            ${card.brandLabel ? `<span class="featured-brand-label">${escapeHtml(card.brandLabel)}</span>` : ''}
+          </span>
+        </div>
+        <div class="featured-panel">
+          <div class="featured-meta">
             <h3 class="card-title">${title}</h3>
             ${subtitle}
           </div>
-        </div>
-        <div class="card-media">
-          <img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.imageAlt || card.title)}" loading="eager">
+          ${card.cta ? `<span class="card-cta cta-${escapeHtml(card.brand)}">${escapeHtml(card.cta)}</span>` : ''}
         </div>
       `;
 
@@ -188,14 +192,18 @@ function renderCardContent(card) {
           </div>
           <span class="card-cta cta-letterboxd">${escapeHtml(card.cta || 'Ver')}</span>
         </div>
-        <div class="letterboxd-art" aria-hidden="true">
+        ${
+          card.span !== '1x1'
+            ? `<div class="letterboxd-art" aria-hidden="true">
           <div class="lb-dots">
             <span class="lb-dot lb-dot-orange"></span>
             <span class="lb-dot lb-dot-green"></span>
             <span class="lb-dot lb-dot-blue"></span>
           </div>
           <div class="lb-stars">★★★★★</div>
-        </div>
+        </div>`
+            : ''
+        }
       `;
 
     case 'photo':
