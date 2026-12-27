@@ -45,7 +45,7 @@ export const SECTIONS = [
         variant: 'featured',
         brand: 'substack',
         title: 'Lejos',
-        subtitle: 'Impulso del Nervioso · Substack',
+        subtitle: 'Impulso del Nervioso · 2026',
         domain: 'cquevedoa.substack.com',
         url: 'https://cquevedoa.substack.com/p/lejos?r=85fjt0&utm_campaign=post&utm_medium=web',
         image: 'assets/lejos-substack.jpg',
@@ -112,7 +112,7 @@ export const SECTIONS = [
         span: '2x2',
         variant: 'photo',
         brand: 'wordpress',
-        title: 'Sierra Nevada Ground Control',
+        title: 'Sierra Nevada Ground Control · 2025',
         subtitle: 'cquevedoa.wordpress.com',
         url: 'https://cquevedoa.wordpress.com/2025/04/27/sierra-nevada',
         image: 'assets/sierra-nevada.webp',
@@ -160,7 +160,7 @@ export const SECTIONS = [
   },
   {
     id: 'poetry',
-    title: 'Poesía y Archivo',
+    title: 'Poesía y Archivos',
     cards: [
       {
         id: 'digopalabra',
@@ -190,7 +190,7 @@ export const SECTIONS = [
         variant: 'horizontal',
         brand: 'issuu',
         title: 'Llenos de Tinta',
-        subtitle: 'Antología de Poesía desde Valencia · issuu.com',
+        subtitle: 'Antología de Poesía desde Valencia · 2013',
         url: 'https://issuu.com/poesiavln/docs/po01_llenosdetinta-poesiadesdevalen',
         image: 'assets/llenos-de-tinta.webp',
         imageAlt: 'Portada de Llenos de Tinta, Antología de Poesía desde Valencia',
