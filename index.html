@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Carlos Quevedo Arteaga — Links</title>
+  <meta name="description" content="Venezuela, 1986. Neurobiólogo y Escritor. Ensayo y Errar Podcast. Based in Buenos Aires.">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Carlos Quevedo Arteaga">
+  <meta property="og:description" content="Venezuela, 1986. Neurobiólogo y Escritor. Ensayo y Errar Podcast. Based in Buenos Aires.">
+  <meta property="og:url" content="https://cquevedo.ar/links/">
+  <meta property="og:image" content="https://cquevedo.ar/links/assets/avatar.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Carlos Quevedo Arteaga">
+  <meta name="twitter:description" content="Neurobiólogo y Escritor. Ensayo y Errar Podcast. Based in Buenos Aires.">
+  <meta name="twitter:image" content="https://cquevedo.ar/links/assets/avatar.jpg">
+
+  <link rel="canonical" href="https://cquevedo.ar/links/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    // Apply saved or URL-requested theme immediately to prevent flash
+    (function () {
+      try {
+        const param = new URLSearchParams(window.location.search).get('theme');
+        const saved = localStorage.getItem('bento-theme');
+        const theme = (param === 'dark' || param === 'light') ? param : saved;
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bento-shell">
+    <!-- Left sticky profile column (classic Bento.me) -->
+    <aside class="profile-column" aria-label="Perfil">
+      <div class="profile-sticky">
+        <div class="avatar-wrap">
+          <img
+            id="profile-avatar"
+            class="avatar"
+            src="assets/avatar.jpg"
+            alt="Carlos Quevedo Arteaga"
+            width="184"
+            height="184"
+          >
+        </div>
+
+        <h1 id="profile-name" class="profile-name"></h1>
+        <div id="profile-bio" class="profile-bio"></div>
+
+        <div class="profile-footer">
+          <div class="dock" role="toolbar" aria-label="Acciones rápidas">
+            <button
+              id="share-btn"
+              class="dock-btn"
+              type="button"
+              aria-label="Copiar enlace de esta página"
+              title="Compartir enlace"
+            >
+              <svg class="dock-icon icon-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                <polyline points="16 6 12 2 8 6"/>
+                <line x1="12" y1="2" x2="12" y2="15"/>
+              </svg>
+              <svg class="dock-icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span class="dock-label">Compartir</span>
+            </button>
+
+            <span class="dock-divider" aria-hidden="true"></span>
+
+            <button
+              id="theme-btn"
+              class="dock-btn dock-btn-icon"
+              type="button"
+              aria-label="Cambiar tema claro u oscuro"
+              title="Cambiar tema"
+            >
+              <svg class="dock-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <svg class="dock-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </button>
+          </div>
+
+          <a class="site-credit" href="https://cquevedo.ar" rel="noopener">cquevedo.ar/links</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right modular Bento grid -->
+    <main id="bento-root" class="bento-main" aria-label="Enlaces y proyectos"></main>
+  </div>
+
+  <!-- Minimal floating toast for copy confirmation -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    Enlace copiado: cquevedo.ar/links
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

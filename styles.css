@@ -1,0 +1,1316 @@
+:root {
+  /* Palette — Classic Bento.me light canvas */
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --text: #111111;
+  --text-secondary: #565656;
+  --text-muted: #767676;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(0, 0, 0, 0.14);
+  --hairline: rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-card-hover: 0 14px 30px -12px rgba(0, 0, 0, 0.12), 0 4px 10px -4px rgba(0, 0, 0, 0.05);
+
+  /* Brand pastel surfaces (classic Bento tinting) */
+  --tint-instagram: #fff5f8;
+  --tint-instagram-border: rgba(225, 48, 108, 0.16);
+  --tint-substack: #fff7f2;
+  --tint-substack-border: rgba(255, 103, 25, 0.16);
+  --tint-spotify: #effcf3;
+  --tint-spotify-border: rgba(29, 185, 84, 0.18);
+  --tint-quote: #fcfaf5;
+  --tint-quote-border: rgba(154, 123, 79, 0.18);
+
+  /* Glass pill on photos & map */
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-text: #111111;
+  --glass-border: rgba(0, 0, 0, 0.08);
+
+  /* Map colors */
+  --map-water: #d8ecfc;
+  --map-land: #f3f1ec;
+  --map-park: #d9edd4;
+  --map-road: #ffffff;
+  --map-road-major: #fae2a0;
+  --map-grid: rgba(0, 0, 0, 0.045);
+
+  /* Geometry & motion */
+  --radius-card: 24px;
+  --radius-media: 14px;
+  --cell: 175px;
+  --gap: 28px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0c0d0f;
+  --surface: #15171b;
+  --surface-subtle: #1e2127;
+  --text: #f5f5f7;
+  --text-secondary: #a1a4ad;
+  --text-muted: #7c808b;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-hover: rgba(255, 255, 255, 0.18);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.32);
+  --shadow-card-hover: 0 18px 36px -14px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.35);
+
+  --tint-instagram: #1f1419;
+  --tint-instagram-border: rgba(225, 48, 108, 0.28);
+  --tint-substack: #1f1712;
+  --tint-substack-border: rgba(255, 103, 25, 0.28);
+  --tint-spotify: #111f16;
+  --tint-spotify-border: rgba(29, 185, 84, 0.28);
+  --tint-quote: #1a1815;
+  --tint-quote-border: rgba(212, 180, 131, 0.22);
+
+  --glass-bg: rgba(18, 20, 24, 0.82);
+  --glass-text: #f5f5f7;
+  --glass-border: rgba(255, 255, 255, 0.12);
+
+  --map-water: #142233;
+  --map-land: #1a1d22;
+  --map-park: #18271d;
+  --map-road: #252932;
+  --map-road-major: #3a3425;
+  --map-grid: rgba(255, 255, 255, 0.04);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.45;
+  transition: background-color 220ms ease, color 220ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   Main Split Shell (Classic Bento.me desktop architecture)
+   ========================================================================== */
+
+.bento-shell {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 56px 48px 88px;
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 784px);
+  justify-content: space-between;
+  gap: 56px;
+  align-items: start;
+}
+
+/* ==========================================================================
+   Left Profile Column
+   ========================================================================== */
+
+.profile-column {
+  position: sticky;
+  top: 56px;
+}
+
+.profile-sticky {
+  display: flex;
+  flex-direction: column;
+  min-height: min(calc(100svh - 112px), 680px);
+}
+
+.avatar-wrap {
+  width: 184px;
+  height: 184px;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 12px 28px -12px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-name {
+  margin: 28px 0 0;
+  font-size: clamp(2rem, 2.6vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.profile-bio {
+  margin: 18px 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  letter-spacing: -0.01em;
+}
+
+.profile-bio p {
+  margin: 0;
+}
+
+.profile-footer {
+  margin-top: auto;
+  padding-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* Signature minimal Bento bottom dock */
+.dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms var(--ease-out);
+}
+
+.dock-btn-icon {
+  width: 36px;
+  padding: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dock-btn:hover {
+    background: var(--surface-subtle);
+  }
+}
+
+.dock-btn:active {
+  transform: scale(0.95);
+}
+
+.dock-btn:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+}
+
+.dock-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Share icon swap */
+.dock-btn .icon-check {
+  display: none;
+  color: #16a34a;
+}
+
+.dock-btn.is-copied .icon-share {
+  display: none;
+}
+
+.dock-btn.is-copied .icon-check {
+  display: block;
+}
+
+/* Theme icon swap */
+#theme-btn .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] #theme-btn .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] #theme-btn .icon-moon {
+  display: none;
+}
+
+.site-credit {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: -0.005em;
+  transition: color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-credit:hover {
+    color: var(--text);
+  }
+}
+
+/* ==========================================================================
+   Right Modular Bento Grid
+   ========================================================================== */
+
+.bento-main {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  min-width: 0;
+}
+
+.bento-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-heading {
+  margin: 0;
+  padding-left: 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: var(--cell);
+  grid-auto-flow: dense;
+  gap: var(--gap);
+}
+
+/* Span utilities */
+.span-1x1 {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.span-2x1 {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.span-1x2 {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+
+.span-2x2 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* ==========================================================================
+   Base Bento Card
+   ========================================================================== */
+
+.bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 180ms var(--ease-out),
+    box-shadow 220ms var(--ease-out),
+    border-color 180ms ease;
+
+  /* Entrance animation */
+  opacity: 0;
+  animation: bento-enter 380ms var(--ease-out) forwards;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+@keyframes bento-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--border-hover);
+  }
+
+  .bento-card:hover .card-arrow {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+
+  .bento-card:hover .card-media img,
+  .bento-card:hover .card-bg-img {
+    transform: scale(1.035);
+  }
+}
+
+.bento-card:active {
+  transform: scale(0.975);
+}
+
+.bento-card:focus-visible {
+  outline: 2.5px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* Subtle top-right external arrow */
+.card-arrow {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 4;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  opacity: 0.45;
+  transition: opacity 160ms ease, transform 180ms var(--ease-out);
+  pointer-events: none;
+}
+
+.card-arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.card-arrow-glass {
+  background: var(--glass-bg);
+  color: var(--glass-text);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0.88;
+}
+
+/* ==========================================================================
+   Brand Icon Badge (40x40 squircle, classic Bento.me)
+   ========================================================================== */
+
+.brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.brand-badge svg {
+  width: 20px;
+  height: 20px;
+}
+
+.brand-instagram {
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%);
+  color: #ffffff;
+}
+
+.brand-substack {
+  background: #ff6719;
+  color: #ffffff;
+}
+
+.brand-spotify {
+  background: #1db954;
+  color: #ffffff;
+}
+
+.brand-letterboxd {
+  background: #202830;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand-medium {
+  background: #111111;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .brand-medium {
+  background: #ffffff;
+  color: #111111;
+}
+
+.brand-wordpress {
+  background: #21759b;
+  color: #ffffff;
+}
+
+.brand-letralia {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.brand-issuu {
+  background: #f36d5d;
+  color: #ffffff;
+}
+
+.brand-book {
+  background: #d9981e;
+  color: #ffffff;
+}
+
+.brand-poetry {
+  background: #2c2a29;
+  color: #f7f3eb;
+}
+
+.brand-zine {
+  background: #18181b;
+  color: #fafafa;
+}
+
+/* ==========================================================================
+   Shared Card Typography & Pills
+   ========================================================================== */
+
+.card-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.card-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.8rem;
+  font-weight: 450;
+  line-height: 1.3;
+  color: var(--text-muted);
+  letter-spacing: -0.005em;
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  height: 29px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  background: var(--text);
+  margin-top: auto;
+}
+
+.cta-instagram {
+  background: linear-gradient(135deg, #e1306c, #c13584);
+}
+
+.cta-substack {
+  background: #ff6719;
+}
+
+.cta-spotify {
+  background: #1db954;
+  color: #06210f;
+}
+
+.cta-letterboxd {
+  background: rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ==========================================================================
+   Variant: Social 1x1 (Instagram, Substack)
+   ========================================================================== */
+
+.card-social {
+  justify-content: space-between;
+}
+
+.card-social .card-text {
+  margin-top: 10px;
+}
+
+.card-social.tint-instagram {
+  background: var(--tint-instagram);
+  border-color: var(--tint-instagram-border);
+}
+
+.card-social.tint-substack {
+  background: var(--tint-substack);
+  border-color: var(--tint-substack-border);
+}
+
+/* ==========================================================================
+   Variant: Spotify Podcast 2x1
+   ========================================================================== */
+
+.card-spotify {
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 18px;
+  background: var(--tint-spotify);
+  border-color: var(--tint-spotify-border);
+}
+
+.card-spotify .card-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.card-spotify .card-text {
+  margin-top: 10px;
+}
+
+.card-spotify .card-title {
+  font-size: 1rem;
+}
+
+.card-spotify .card-media {
+  width: 132px;
+  height: 132px;
+  align-self: center;
+  border-radius: 15px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.25);
+}
+
+.card-spotify .card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms var(--ease-out);
+}
+
+/* ==========================================================================
+   Variant: Featured 2x2 (Lejos @ Impulso del Nervioso)
+   ========================================================================== */
+
+.card-featured {
+  padding: 22px;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.card-featured .card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-featured .card-title {
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.card-featured .card-subtitle {
+  font-size: 0.85rem;
+}
+
+.card-featured .card-media {
+  width: 100%;
+  aspect-ratio: 920 / 480;
+  margin-top: auto;
+  border-radius: var(--radius-media);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: #16181c;
+}
+
+.card-featured .card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 360ms var(--ease-out);
+}
+
+/* ==========================================================================
+   Variant: Letterboxd Dark 2x1
+   ========================================================================== */
+
+.card-letterboxd {
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+  background: #14181c;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.card-letterboxd .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.card-letterboxd .card-text {
+  margin-top: 10px;
+}
+
+.card-letterboxd .card-title {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.card-letterboxd .card-subtitle {
+  color: #9ab;
+}
+
+.card-letterboxd .card-arrow {
+  color: #9ab;
+}
+
+.letterboxd-art {
+  width: 112px;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 12px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #1d242c, #101418);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.lb-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lb-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.lb-dot-orange { background: #ff8000; }
+.lb-dot-green { background: #00e054; }
+.lb-dot-blue { background: #40bcf4; }
+
+.lb-stars {
+  display: flex;
+  gap: 3px;
+  color: #00e054;
+  font-size: 11px;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   Variant: Map 2x1 (Classic Bento Buenos Aires Map Widget)
+   ========================================================================== */
+
+.card-map {
+  padding: 0;
+  background: var(--map-land);
+}
+
+.map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map-pin {
+  position: absolute;
+  top: 46%;
+  left: 52%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-pin-pulse {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.24);
+  animation: map-pulse 2.6s var(--ease-out) infinite;
+}
+
+.map-pin-dot {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 3.5px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.45);
+}
+
+@keyframes map-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.map-pill {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: var(--glass-bg);
+  color: var(--glass-text);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.map-pill span {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Variant: Photo Full-Bleed (2x2 Sierra Nevada, 1x1 Neurotransmisiones)
+   ========================================================================== */
+
+.card-photo {
+  padding: 0;
+  background: #14161a;
+}
+
+.card-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ease-out);
+}
+
+.card-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.03) 0%,
+    rgba(0, 0, 0, 0.08) 52%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.photo-badge-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+}
+
+.photo-caption {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  padding: 18px 20px;
+}
+
+.photo-pill {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--glass-bg);
+  color: var(--glass-text);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  max-width: 100%;
+}
+
+.photo-pill .card-title {
+  color: var(--glass-text);
+  font-size: 0.9375rem;
+}
+
+.photo-pill .card-subtitle {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-top: 1px;
+}
+
+.card-photo.is-compact-overlay .photo-caption {
+  padding: 14px;
+}
+
+.card-photo.is-compact-overlay .card-title {
+  color: #ffffff;
+  font-size: clamp(0.76rem, 2.3vw, 0.85rem);
+  letter-spacing: -0.025em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+
+.card-photo.is-compact-overlay .card-subtitle {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.72rem;
+}
+
+/* ==========================================================================
+   Variant: Tall Cover 1x2 (Simetría del Hematoma, Digopalabra)
+   ========================================================================== */
+
+.card-cover {
+  padding: 0;
+  background: #17181c;
+}
+
+.card-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0) 40%,
+    rgba(0, 0, 0, 0.74) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  background: var(--glass-bg);
+  color: var(--glass-text);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cover-caption {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  padding: 16px;
+}
+
+.cover-caption .card-title {
+  color: #ffffff;
+  font-size: 0.9375rem;
+  line-height: 1.22;
+}
+
+.cover-caption .card-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   Variant: Horizontal 2x1 (Llenos de Tinta, Caracol de Espuma)
+   ========================================================================== */
+
+.card-horizontal {
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.card-horizontal .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.card-horizontal .card-text {
+  margin-top: auto;
+}
+
+.card-horizontal .card-title {
+  font-size: 0.96rem;
+}
+
+.card-horizontal .card-subtitle {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-horizontal .card-media {
+  width: 132px;
+  height: 132px;
+  align-self: center;
+  border-radius: var(--radius-media);
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--hairline);
+}
+
+.card-horizontal .card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms var(--ease-out);
+}
+
+/* ==========================================================================
+   Variant: Compact 1x1 (Letralia — El testigo & Poemas)
+   ========================================================================== */
+
+.card-compact {
+  justify-content: space-between;
+  padding: 18px;
+}
+
+.compact-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.compact-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  flex-shrink: 0;
+}
+
+.compact-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compact-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  width: fit-content;
+  margin-bottom: 6px;
+}
+
+.card-compact .card-text {
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   Variant: Quote 1x1 (Cromosoma Lunático)
+   ========================================================================== */
+
+.card-quote {
+  justify-content: space-between;
+  padding: 18px;
+  background: var(--tint-quote);
+  border-color: var(--tint-quote-border);
+}
+
+.quote-mark {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.8rem;
+  line-height: 0.8;
+  color: var(--text-muted);
+  opacity: 0.45;
+  user-select: none;
+}
+
+.card-quote .card-text {
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   Floating Toast
+   ========================================================================== */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 50;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.825rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 10px) scale(0.96);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  :root {
+    --cell: 162px;
+    --gap: 22px;
+  }
+
+  .bento-shell {
+    padding: 44px 32px 72px;
+    grid-template-columns: minmax(240px, 310px) minmax(0, 714px);
+    gap: 40px;
+  }
+
+  .avatar-wrap {
+    width: 152px;
+    height: 152px;
+  }
+
+  .card-spotify .card-media,
+  .card-horizontal .card-media {
+    width: 116px;
+    height: 116px;
+  }
+}
+
+/* Tablet / Single-column stacked layout */
+@media (max-width: 960px) {
+  :root {
+    --cell: 168px;
+    --gap: 20px;
+  }
+
+  .bento-shell {
+    max-width: 760px;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 24px 80px;
+  }
+
+  .profile-column {
+    position: static;
+  }
+
+  .profile-sticky {
+    min-height: auto;
+  }
+
+  .avatar-wrap {
+    width: 136px;
+    height: 136px;
+  }
+
+  .profile-name {
+    margin-top: 20px;
+    font-size: 2rem;
+  }
+
+  .profile-bio {
+    margin-top: 12px;
+    font-size: 1rem;
+  }
+
+  .profile-footer {
+    padding-top: 22px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+/* Mobile — Classic Bento.me 2-column grid */
+@media (max-width: 640px) {
+  :root {
+    --cell: 164px;
+    --gap: 14px;
+    --radius-card: 22px;
+  }
+
+  .bento-shell {
+    padding: 28px 18px 64px;
+    gap: 32px;
+  }
+
+  .avatar-wrap {
+    width: 112px;
+    height: 112px;
+  }
+
+  .profile-name {
+    font-size: 1.75rem;
+  }
+
+  .profile-bio {
+    font-size: 0.95rem;
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento-card {
+    padding: 16px;
+  }
+
+  .card-featured {
+    padding: 18px;
+  }
+
+  .card-spotify .card-media,
+  .card-horizontal .card-media {
+    width: 108px;
+    height: 108px;
+  }
+
+  .letterboxd-art {
+    width: 96px;
+    padding: 14px 10px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .bento-card {
+    opacity: 1;
+    animation: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .bento-card:hover,
+  .bento-card:active {
+    transform: none;
+  }
+
+  .map-pin-pulse {
+    animation: none;
+  }
+
+  .bento-card:hover .card-media img,
+  .bento-card:hover .card-bg-img {
+    transform: none;
+  }
+}
