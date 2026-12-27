@@ -4,7 +4,7 @@ Mini web de enlaces inspirada en el clásico **bento.me** (layout dividido con p
 
 ## Características
 
-- **Diseño fiel a bento.me**: columna de perfil sticky en escritorio, grilla modular de 4 columnas (`1x1`, `2x1`, `1x2`, `2x2`) que se adapta a 2 columnas en móvil sin huecos.
+- **Diseño inspirado en bento**: columna de perfil sticky en escritorio, grilla modular de 4 columnas (`1x1`, `2x1`, `1x2`, `2x2`) que se adapta a 2 columnas en móvil sin huecos.
 - **Sin dependencias ni build**: HTML + CSS + JavaScript ES Modules puros, carga instantánea y todas las miniaturas optimizadas en `assets/`.
 - **Modo claro y oscuro** con persistencia en `localStorage` y botón de **Compartir / Copiar enlace**.
 - **100% configurable** desde [`data.js`](data.js).
